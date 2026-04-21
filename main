@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rescue Rush PMR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      padding: 20px;
+    }
+    h2 { color: #d32f2f; }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      margin: auto;
+      max-width: 400px;
+    }
+    button {
+      padding: 15px;
+      margin: 10px;
+      font-size: 16px;
+      width: 90%;
+      border-radius: 10px;
+      border: none;
+      background-color: #1976d2;
+      color: white;
+    }
+    button:hover {
+      background-color: #0d47a1;
+    }
+    #status {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🚑 Rescue Rush PMR</h2>
+
+<div class="box">
+  <p id="soal"></p>
+
+  <button onclick="jawab('A')" id="A"></button>
+  <button onclick="jawab('B')" id="B"></button>
+
+  <p id="status"></p>
+  <p id="info"></p>
+  <p id="timer"></p>
+</div>
+
+<script>
+let skor = 0;
+let nyawa = 3;
+let waktu = 60;
+let index = 0;
+
+let soalList = [
+  {
+    soal: "Teman pingsan di lapangan",
+    A: "Cek napas & kesadaran",
+    B: "Kasih minum",
+    benar: "A"
+  },
+  {
+    soal: "Luka berdarah cukup deras",
+    A: "Tekan luka dengan kain",
+    B: "Biarkan saja",
+    benar: "A"
+  },
+  {
+    soal: "Korban panik saat bencana",
+    A: "Tenangkan dan ajak bicara",
+    B: "Biarkan saja",
+    benar: "A"
+  },
+  {
+    soal: "Terkena luka bakar ringan",
+    A: "Siram air mengalir",
+    B: "Oles pasta gigi",
+    benar: "A"
+  }
+];
+
+function tampil() {
+  if (index < soalList.length && nyawa > 0 && waktu > 0) {
+    document.getElementById("soal").innerText = soalList[index].soal;
+    document.getElementById("A").innerText = "A. " + soalList[index].A;
+    document.getElementById("B").innerText = "B. " + soalList[index].B;
+    document.getElementById("info").innerText = 
+      "Skor: " + skor + " | Nyawa: " + nyawa;
+  } else {
+    selesai();
+  }
+}
+
+function jawab(pilihan) {
+  if (pilihan === soalList[index].benar) {
+    skor += 10;
+    document.getElementById("status").innerText = "✅ Benar!";
+  } else {
+    nyawa -= 1;
+    document.getElementById("status").innerText = "❌ Salah!";
+  }
+
+  index++;
+  setTimeout(() => {
+    document.getElementById("status").innerText = "";
+    tampil();
+  }, 800);
+}
+
+function countdown() {
+  let timer = setInterval(() => {
+    waktu--;
+    document.getElementById("timer").innerText = "⏱️ Waktu: " + waktu + " detik";
+
+    if (waktu <= 0) {
+      clearInterval(timer);
+      selesai();
+    }
+  }, 1000);
+}
+
+function selesai() {
+  document.getElementById("soal").innerText = "🎉 Game Selesai!";
+  document.getElementById("A").style.display = "none";
+  document.getElementById("B").style.display = "none";
+  document.getElementById("status").innerText = 
+    "Skor akhir: " + skor;
+
+  if (nyawa <= 0) {
+    document.getElementById("status").innerText += " | Kamu kehabisan nyawa 💀";
+  } else if (waktu <= 0) {
+    document.getElementById("status").innerText += " | Waktu habis ⏱️";
+  } else {
+    document.getElementById("status").innerText += " | Misi berhasil 🚑";
+  }
+}
+
+countdown();
+tampil();
+</script>
+
+</body>
+</html>
